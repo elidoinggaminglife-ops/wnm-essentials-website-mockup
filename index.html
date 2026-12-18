@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WNM Essentials · Candle Lab, Fragrance Bar &amp; Luxury Candles · Columbia, SC</title>
+<meta name="description" content="Make your own candle or signature perfume at WNM Essentials in Columbia, SC. Open Candle Labs, private candle parties and the Fragrance Bar, plus hand-poured candles, reed diffusers and air refresher sprays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#1C1917; --esp:#2A2420; --esp-2:#3A322C; --taupe:#AD9E93; --sand:#F2ECE5; --cream:#FBF8F4;
+  --amber:#C38B3F; --amber-2:#DDB074; --ink:#221E1B; --ink-2:#4E4640; --muted:#857A71; --line:#E6DDD3; --green:#4E8A5B;
+  --serif:'Fraunces',Georgia,serif; --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.2vw,54px)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-amber{background:var(--amber);color:#1C1410}.btn-amber:hover{background:var(--amber-2)}
+.btn-dark{background:var(--char);color:#fff}.btn-dark:hover{background:#000}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff}.btn-line:hover{background:#fff;color:var(--char)}
+.btn-ghost{border-color:var(--char);color:var(--char)}.btn-ghost:hover{background:var(--char);color:#fff}
+.btn svg{width:18px;height:18px}
+
+.bar{background:var(--char);color:#D9CFC5;font-size:13.5px}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:16px}
+.bar a{color:#fff;text-decoration:none}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#C2574A;box-shadow:0 0 0 3px rgba(194,87,74,.25)}
+.status.open .dot{background:#6BC17E;box-shadow:0 0 0 3px rgba(107,193,126,.25)}
+
+header.site{position:sticky;top:0;z-index:40;background:rgba(42,36,32,.97);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
+header.site .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.logo img{height:44px;width:auto}
+nav.main{display:flex;gap:26px;margin-left:auto}
+nav.main a{text-decoration:none;color:#E8E0D7;font-size:15px;font-weight:500}
+nav.main a:hover{color:var(--amber-2)}
+.hdr-actions{display:flex;align-items:center;gap:12px}
+.cart-btn{position:relative;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.cart-btn svg{width:19px;height:19px}
+.cart-btn b{position:absolute;top:-4px;right:-4px;background:var(--amber);color:#1C1410;font-size:11px;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+
+/* hero */
+.hero{background:var(--esp);color:#EDE5DC;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:76px}
+.hero h1{font-size:clamp(44px,5.4vw,76px);color:#fff;margin:14px 0 20px}
+.hero h1 em{font-style:italic;color:var(--amber-2)}
+.hero p.lead{font-size:18.5px;color:#D3C8BD;max-width:540px;margin:0 0 30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap}
+.facts div{border-left:2px solid var(--amber);padding-left:14px}
+.facts b{display:block;font-family:var(--serif);font-size:26px;color:#fff;font-weight:500;line-height:1.1}
+.facts span{font-size:13.5px;color:#BFB3A7}
+.hero-art{position:relative;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:520px}
+.hero-art img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.hero-art .a{grid-row:span 2}
+.hero-art .tag{position:absolute;left:-26px;bottom:28px;background:var(--cream);color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6);display:flex;gap:12px;align-items:center}
+.hero-art .tag .ic{width:40px;height:40px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--amber)}
+.hero-art .tag b{display:block;font-size:15px}
+.hero-art .tag span{font-size:13px;color:var(--muted)}
+
+section.blk{padding:92px 0}
+.sec-h{max-width:700px;margin-bottom:38px}
+.sec-h h2{margin-top:10px}
+.sec-h p{margin:14px 0 0;color:var(--ink-2);font-size:17.5px}
+
+/* experiences */
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.xc{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.xc .pic{aspect-ratio:4/3;overflow:hidden;position:relative}
+.xc .pic img{width:100%;height:100%;object-fit:cover}
+.xc .pic .new{position:absolute;left:14px;top:14px;background:var(--amber);color:#1C1410;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.04em}
+.xc .bd{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.xc h3{font-size:28px}
+.xc .price{font-family:var(--serif);font-size:22px;color:var(--amber);margin:6px 0 10px}
+.xc .price small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.xc p{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.xc ul{list-style:none;padding:0;margin:0 0 20px;font-size:14.5px;color:var(--ink-2)}
+.xc li{display:flex;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
+.xc li svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--amber)}
+.xc .go{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+
+/* planner */
+.plan{background:var(--sand);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.planner{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(42,36,32,.35)}
+.planner .l{padding:32px}
+.planner .r{padding:32px;background:var(--esp);color:#EDE5DC;display:flex;flex-direction:column}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 22px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 10px;text-align:left;cursor:pointer;font-size:14px;color:var(--ink-2)}
+.seg button b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+.seg button.on{border-color:var(--char);background:var(--char);color:#D9CFC5}
+.seg button.on b{color:#fff}
+.lbl{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.date{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.stepper{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:6px 8px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:0;background:var(--sand);font-size:18px;cursor:pointer;color:var(--ink)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{font-weight:700;font-size:17px}
+.stepper small{display:block;font-size:12px;color:var(--muted);font-weight:500;text-align:center}
+.times{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.times button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.times button.on{background:var(--amber);border-color:var(--amber);color:#1C1410}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.note.warn{color:#A2532F}
+.planner .r h3{font-size:30px;color:#fff;margin-bottom:6px}
+.sum{margin:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.sum span{color:#BFB3A7}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 22px}
+.total b{font-family:var(--serif);font-size:44px;color:#fff;font-weight:500}
+.planner .r .btn{width:100%}
+.planner .r small{display:block;margin-top:12px;color:#A89C90;font-size:13px;text-align:center}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.how div{padding:26px 22px;border-radius:18px;background:#fff;border:1px solid var(--line);position:relative}
+.how div::before{counter-increment:s;content:counter(s);font-family:var(--serif);font-size:44px;color:var(--amber);line-height:1;display:block;margin-bottom:12px}
+.how h3{font-size:23px;margin-bottom:6px}
+.how p{margin:0;font-size:15px;color:var(--ink-2)}
+
+/* parties */
+.party{background:var(--esp);color:#EDE5DC}
+.party-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.party h2{color:#fff;margin:10px 0 16px}
+.party p{color:#D3C8BD;font-size:17px}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.occ span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;font-size:14.5px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.tiers div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px}
+.tiers b{font-family:var(--serif);font-size:32px;color:var(--amber-2);font-weight:500;display:block;line-height:1.1}
+.tiers span{font-size:14px;color:#BFB3A7}
+.party img{border-radius:20px;width:100%;aspect-ratio:1;object-fit:cover}
+
+/* reorder */
+.reorder{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ro{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.ro img{width:160px;height:160px;object-fit:cover;border-radius:12px}
+.ro h3{font-size:24px}
+.ro p{margin:6px 0 12px;font-size:15px;color:var(--ink-2)}
+.ro .pr{font-family:var(--serif);font-size:22px;color:var(--amber);margin-right:12px}
+
+/* shop */
+.shop-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1.5px solid var(--line);background:#fff;color:var(--ink-2);font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer}
+.filters button.on{background:var(--char);border-color:var(--char);color:#fff}
+.filters button i{font-style:normal;color:var(--muted);margin-left:4px;font-weight:500}
+.filters button.on i{color:var(--amber-2)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pc.hide{display:none}
+.pc .im{aspect-ratio:1;overflow:hidden;position:relative;background:var(--sand)}
+.pc .im img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pc:hover .im img{transform:scale(1.04)}
+.pc .badge{position:absolute;left:12px;top:12px;background:#fff;color:var(--ink);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.04em}
+.pc .badge.out{background:var(--char);color:#fff}
+.pc .bd{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.pc .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pc h3{font-size:21px;margin:4px 0 6px}
+.pc p{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.pc .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pc .pr{font-family:var(--serif);font-size:22px}
+.add{border:0;background:var(--char);color:#fff;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:999px;cursor:pointer}
+.add:hover{background:#000}
+.add.done{background:var(--green)}
+.add:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+
+/* gift */
+.gift{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;background:var(--sand);border:1px solid var(--line);border-radius:24px;padding:40px;margin-top:60px}
+.gift img{border-radius:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.gift h3{font-size:38px;margin:8px 0 12px}
+.gift p{color:var(--ink-2);font-size:16.5px;margin:0 0 18px}
+.amts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.amts button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.amts button.on{background:var(--char);border-color:var(--char);color:#fff}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.rev .s{color:var(--amber);letter-spacing:3px}
+.rev q{display:block;font-family:var(--serif);font-size:20px;line-height:1.42;margin:12px 0 18px;quotes:none}
+.rev .who{margin-top:auto;font-size:14px;color:var(--muted)}
+.rev .who b{display:block;color:var(--ink);font-size:15px}
+.rev.feat{grid-column:span 2;background:var(--esp);border-color:var(--esp)}
+.rev.feat q{color:#fff;font-size:25px}
+.rev.feat .who{color:#BFB3A7}.rev.feat .who b{color:#fff}
+
+/* community */
+.comm{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 32px}
+.comm .ic{width:64px;height:64px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--amber)}
+.comm .ic svg{width:30px;height:30px}
+.comm h3{font-size:26px;margin-bottom:6px}
+.comm p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+/* visit */
+.visit{background:var(--char);color:#E5DCD2}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.visit h2{color:#fff;margin:10px 0 18px}
+.vrow{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.vrow .ic{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:var(--amber-2);flex:none}
+.vrow .ic svg{width:18px;height:18px}
+.vrow b{display:block;color:#fff;font-weight:600}
+.vrow a,.vrow span{color:#C9BDB1;text-decoration:none}
+.hours{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 24px;margin-bottom:20px}
+.hours h3{font-size:24px;color:#fff;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hours table{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.hours td:last-child{text-align:right;color:#C9BDB1}
+.hours tr.today td{color:var(--amber-2);font-weight:700}
+.hours tr.closed td:last-child{color:#8E8177}
+form.cf{background:var(--cream);color:var(--ink);border-radius:18px;padding:26px}
+form.cf h3{font-size:26px;margin-bottom:14px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.fld input,.fld textarea,.fld select{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sent{display:none;text-align:center;padding:30px 0}
+
+footer{background:#141210;color:#A0958B;padding:44px 0 30px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{font-family:var(--serif);color:#fff;font-size:19px;font-weight:500;margin:0 0 10px}
+footer a{display:block;color:#D3C8BD;text-decoration:none;margin:6px 0}
+footer a:hover{color:var(--amber-2)}
+footer .copy{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(12,10,8,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:var(--cream);z-index:61;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s;display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none;visibility:visible;box-shadow:-20px 0 50px -20px rgba(0,0,0,.4)}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:26px}
+.drawer header button{background:none;border:0;font-size:28px;cursor:pointer;color:var(--ink-2);line-height:1}
+.lines{flex:1;overflow:auto;padding:8px 22px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line b{display:block;font-family:var(--serif);font-weight:500;font-size:18px}
+.line span{font-size:13.5px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;line-height:1}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.drawer footer{background:#fff;color:var(--ink);padding:18px 22px;border-top:1px solid var(--line)}
+.drawer .tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.drawer .tot b{font-family:var(--serif);font-size:26px;font-weight:500}
+.drawer .btn{width:100%}
+.drawer small{display:block;color:var(--muted);text-align:center;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s,opacity .3s,visibility .3s;background:var(--char);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:70}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+.mbar{display:none}
+
+@media (max-width:1080px){
+  nav.main{display:none}
+  .hdr-actions{margin-left:auto}
+  .hero .wrap,.party-grid,.visit-grid,.planner,.gift{grid-template-columns:1fr}
+  .hero-art{height:440px}
+  .hero-art .tag{left:14px}
+  .exp{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .how{grid-template-columns:1fr 1fr}
+  .reorder{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:66px}
+  .wrap{padding:0 18px}
+  .hide-sm{display:none!important}
+  .bar .wrap{justify-content:center;font-size:13px}
+  header.site .wrap{height:62px;gap:12px}
+  .logo img{height:38px}
+  .hero .wrap{padding-top:36px;padding-bottom:56px;gap:36px}
+  .hero h1{font-size:44px}
+  .hero p.lead{font-size:16.5px}
+  .hero .ctas .btn{flex:1 1 auto}
+  .facts{gap:18px}
+  .facts b{font-size:22px}
+  .hero-art{height:330px;gap:10px}
+  .hero-art img{border-radius:14px}
+  .hero-art .tag{bottom:14px;padding:10px 14px}
+  section.blk{padding:64px 0}
+  .exp{grid-template-columns:1fr}
+  .planner .l,.planner .r{padding:22px}
+  .seg{grid-template-columns:1fr}
+  .seg button{display:flex;justify-content:space-between;align-items:center}
+  .seg button b{margin:0}
+  .row2{grid-template-columns:1fr}
+  .total b{font-size:38px}
+  .how{grid-template-columns:1fr}
+  .tiers b{font-size:26px}
+  .ro{grid-template-columns:96px 1fr;gap:14px}
+  .ro img{width:96px;height:96px}
+  .ro h3{font-size:20px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .pc .bd{padding:12px}
+  .pc h3{font-size:18px}
+  .pc p{display:none}
+  .pc .ft{flex-direction:column;align-items:stretch;gap:8px}
+  .add{padding:10px 8px}
+  .gift{padding:22px;gap:24px;margin-top:40px}
+  .gift h3{font-size:30px}
+  .revs{grid-template-columns:1fr}
+  .rev.feat{grid-column:auto}
+  .rev.feat q{font-size:21px}
+  .comm{grid-template-columns:1fr;padding:22px;gap:14px}
+  .f2{grid-template-columns:1fr;gap:0}
+  .fgrid{grid-template-columns:1fr}
+  body{padding-bottom:76px}
+  .mbar{display:grid;grid-template-columns:1.3fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--char);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .mbar a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#E8E0D7;font-size:12px;font-weight:600;padding:7px 4px;border-radius:12px}
+  .mbar a:first-child{background:var(--amber);color:#1C1410}
+  .mbar svg{width:20px;height:20px}
+  .toast{bottom:92px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <span class="status" id="status"><span class="dot"></span><span id="status-txt">Open Wed–Sat, 12–7 PM</span></span>
+  <span class="hide-sm">1055 Sparkleberry Ln Ext, Suite M, Columbia · <a href="tel:+18034510569">803-451-0569</a></span>
+</div></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="WNM Essentials home"><img src="img/logo-white.png" alt="WNM Essentials" width="145" height="121"></a>
+    <nav class="main">
+      <a href="#experiences">Experiences</a>
+      <a href="#parties">Private parties</a>
+      <a href="#shop">Shop</a>
+      <a href="#gift">Gift cards</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn btn-amber hide-sm" href="#book">Book a class</a>
+      <button class="cart-btn" id="cart-open" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="count">0</b></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Candle Lab · Fragrance Bar<span class="hide-sm"> · Columbia, SC</span></span>
+      <h1>Relax, create &amp; take home <em>your own scent</em></h1>
+      <p class="lead">Pour a custom candle in our Candle Lab, blend your own perfume or cologne at the Fragrance Bar, or bring the whole crew for a private party. Our fragrance experts guide you every step of the way.</p>
+      <div class="ctas">
+        <a class="btn btn-amber" href="#book">Book a Candle Lab</a>
+        <a class="btn btn-line" href="#parties">Plan a private party</a>
+      </div>
+      <div class="facts">
+        <div><b>$45</b><span>per person, ages 13+</span></div>
+        <div><b>Thu–Sat</b><span>12, 3 &amp; 7 PM classes</span></div>
+        <div><b>4 max</b><span>per Fragrance Bar slot</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="a" src="img/lab-pouring.jpg" alt="Custom candles being poured at the WNM Essentials Candle Lab" width="1000" height="1000">
+      <img src="img/fragrance-bar.jpg" alt="Blending a custom fragrance at the Fragrance Bar" width="500" height="500">
+      <img src="img/candle-sandalwood-cream.jpg" alt="WNM Essentials Sandalwood Cream candle" width="500" height="500">
+      <div class="tag"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2 3 4 4.5 4 7.5a4 4 0 0 1-8 0C8 7.5 10 6 12 3z"/><path d="M9 21h6M12 15v6"/></svg></span><div><b>We keep your formula on file</b><span>Reorder your creation anytime</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="experiences">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">Experiences</span>
+      <h2>Three ways to make something that’s yours</h2>
+      <p>No experience needed. Pick your scents, pour or blend with a guide, and leave with a creation nobody else has.</p>
+    </div>
+    <div class="exp">
+      <article class="xc">
+        <div class="pic"><img src="img/lab-pouring.jpg" alt="Candles being poured in the open Candle Lab" loading="lazy"></div>
+        <div class="bd">
+          <h3>Open Candle Lab</h3>
+          <div class="price">$45 <small>per person (13+) · $30 ages 10–12</small></div>
+          <p>A hands-on, guided workshop where you craft your own scented candle in a relaxed, creative space.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Thursday–Saturday at 12, 3 &amp; 7 PM</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Great for date nights, friends &amp; families</li>
+          </ul>
+          <div class="go"><a class="btn btn-dark" href="#book" data-exp="open">Check times</a></div>
+        </div>
+      </article>
+      <article class="xc">
+        <div class="pic"><img src="img/fragrance-bar.jpg" alt="Fragrance oil being poured through a funnel at the Fragrance Bar" loading="lazy"><span class="new">New</span></div>
+        <div class="bd">
+          <h3>Fragrance Bar</h3>
+          <div class="price">$45 <small>per person</small></div>
+          <p>Create your own perfume or cologne (EDP). Start from one of our anchor fragrances or build from scratch with a fragrance expert.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>During studio hours, Wednesday–Saturday</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>Only 4 guests per slot for focused attention</li>
+          </ul>
+          <div class="go"><a class="btn btn-dark" href="#book" data-exp="bar">Check times</a></div>
+        </div>
+      </article>
+      <article class="xc">
+        <div class="pic"><img src="img/candle-verdant-lush.jpg" alt="WNM Essentials Verdant Lush candle" loading="lazy"></div>
+        <div class="bd">
+          <h3>Private Candle Lab</h3>
+          <div class="price">From $75 <small>per person</small></div>
+          <p>A tailored session for your group: birthdays, bridal showers, team-building or any gathering that needs a hands-on activity.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Thu–Sat at 12, 3 &amp; 7 PM, or Sun–Wed by request</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Group pricing for larger parties</li>
+          </ul>
+          <div class="go"><a class="btn btn-dark" href="#book" data-exp="private">Price my party</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="blk plan" id="book">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="eyebrow">Plan your visit</span>
+      <h2>See times &amp; your total in seconds</h2>
+      <p>Choose an experience, a day and your group size. We’ll show the open class times and the price before you book.</p>
+    </div>
+    <div class="planner">
+      <div class="l">
+        <span class="lbl">Experience</span>
+        <div class="seg" id="seg">
+          <button data-exp="open" class="on"><b>Open Candle Lab</b>$45 / $30</button>
+          <button data-exp="bar"><b>Fragrance Bar</b>$45</button>
+          <button data-exp="private"><b>Private Lab</b>From $75</button>
+        </div>
+        <div class="row2">
+          <div><label class="lbl" for="date">Day</label><input type="date" id="date" class="date"></div>
+          <div id="g-adults"><span class="lbl" id="ad-lbl">Guests (13+)</span><div class="stepper"><button data-g="a" data-d="-1" aria-label="Fewer guests">−</button><output id="ad">2</output><button data-g="a" data-d="1" aria-label="More guests">+</button></div></div>
+        </div>
+        <div class="row2" id="kids-row" style="margin-top:16px">
+          <div id="g-kids"><span class="lbl">Ages 10–12</span><div class="stepper"><button data-g="k" data-d="-1" aria-label="Fewer kids">−</button><output id="kd">0</output><button data-g="k" data-d="1" aria-label="More kids">+</button></div></div>
+          <div></div>
+        </div>
+        <div style="margin-top:18px">
+          <span class="lbl">Start time</span>
+          <div class="times" id="times"></div>
+          <p class="note" id="note"></p>
+        </div>
+      </div>
+      <div class="r">
+        <span class="eyebrow">Your booking</span>
+        <h3 id="s-name">Open Candle Lab</h3>
+        <div class="sum">
+          <div><span>Day</span><b id="s-day">—</b></div>
+          <div><span>Time</span><b id="s-time">—</b></div>
+          <div><span>Guests</span><b id="s-guests">—</b></div>
+          <div><span>Price</span><b id="s-rate">—</b></div>
+        </div>
+        <div class="total"><span>Estimated total</span><b id="s-total">$90</b></div>
+        <a class="btn btn-amber" id="s-book" href="https://wnmessentials.rezgo.com/details/354261/candle-lab" target="_blank" rel="noopener">Continue to booking</a>
+        <small>Opens our booking calendar to pick your seat and pay.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow">How it works</span><h2>From first sniff to finished candle</h2></div>
+    <div class="how">
+      <div><h3>Book your seat</h3><p>Reserve online in a minute. Classes run Thursday–Saturday at 12, 3 and 7 PM.</p></div>
+      <div><h3>Choose your scents</h3><p>Explore our fragrance oils and build a blend with help from our team.</p></div>
+      <div><h3>Pour &amp; create</h3><p>Pour your candle or blend your perfume in a warm, relaxed studio.</p></div>
+      <div><h3>Reorder anytime</h3><p>We keep your formula on file, so you can reorder your candle or get it as a room spray.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk party" id="parties">
+  <div class="wrap">
+    <div class="party-grid">
+      <div>
+        <span class="eyebrow">Private parties</span>
+        <h2>Your group, your scents, your time</h2>
+        <p>Private Candle Labs are built around your occasion. Thursday–Saturday at 12, 3 or 7 PM, or pick a day and time Sunday through Wednesday.</p>
+        <div class="occ"><span>Birthdays</span><span>Bridal showers</span><span>Corporate team-building</span><span>Special occasions</span><span>Any gathering</span></div>
+        <div class="tiers">
+          <div><b>$85</b><span>per guest for smaller groups</span></div>
+          <div><b>$75</b><span>per guest for larger groups</span></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-amber" href="#book" data-exp="private">Price my party</a>
+          <a class="btn btn-line" href="tel:+18034510569">Call 803-451-0569</a>
+        </div>
+      </div>
+      <img src="img/diffuser-cherished.jpg" alt="WNM Essentials Cherished reed diffuser among cherry blossoms" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow">Already made one?</span><h2>Reorder your creation</h2><p>Just tell us the name you booked under, the month you visited and what you named your scent. We’ll recreate it exactly.</p></div>
+    <div class="reorder">
+      <div class="ro"><img src="img/lab-pouring.jpg" alt="Custom candle recreation" loading="lazy"><div><h3>Candle recreation</h3><p>Your custom blend, poured again just like the first time.</p><span class="pr">$17</span><button class="add" data-id="re-candle" data-name="Candle Lab Recreation" data-price="17">Reorder</button></div></div>
+      <div class="ro"><img src="img/spray-mist.jpg" alt="Air refresher spray recreation" loading="lazy"><div><h3>Room spray recreation</h3><p>Turn your Candle Lab scent into a 3.5 oz air refresher spray.</p><span class="pr">$9</span><button class="add" data-id="re-spray" data-name="Air Refresher Recreation" data-price="9">Reorder</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="shop" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="shop-h">
+      <div class="sec-h" style="margin:0"><span class="eyebrow">Shop</span><h2>Bring the studio home</h2><p>Hand-poured candles, reed diffusers and air refresher sprays, made in small batches in Columbia.</p></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All <i></i></button>
+        <button data-f="candle">Candles <i></i></button>
+        <button data-f="diffuser">Reed diffusers <i></i></button>
+        <button data-f="spray">Room sprays <i></i></button>
+      </div>
+    </div>
+    <div class="grid" id="grid">
+      <article class="pc" data-t="candle" data-id="sandalwood" data-name="Sandalwood Cream Candle" data-price="16"><div class="im"><img src="img/candle-sandalwood-cream.jpg" alt="Sandalwood Cream candle" loading="lazy"><span class="badge">Up to 70 hr burn</span></div><div class="bd"><span class="k">Candle</span><h3>Sandalwood Cream</h3><p>Creamy sandalwood, amber, vanilla, cashmere woods and soft musk.</p><div class="ft"><span class="pr">$16</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="candle" data-id="solar" data-name="Solar Citron Candle" data-price="16"><div class="im"><img src="img/candle-solar-citron.jpg" alt="Solar Citron candle" loading="lazy"><span class="badge">Up to 70 hr burn</span></div><div class="bd"><span class="k">Candle</span><h3>Solar Citron</h3><p>Citrus, bergamot and lemon with soft florals and warm woods.</p><div class="ft"><span class="pr">$16</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="candle" data-id="verdant" data-name="Verdant Lush Candle" data-price="16"><div class="im"><img src="img/candle-verdant-lush.jpg" alt="Verdant Lush candle" loading="lazy"><span class="badge">Up to 70 hr burn</span></div><div class="bd"><span class="k">Candle</span><h3>Verdant Lush</h3><p>Green leaves, fig leaf, soft woods and moss.</p><div class="ft"><span class="pr">$16</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="diffuser" data-id="cherished" data-name="Cherished Reed Diffuser" data-price="20"><div class="im"><img src="img/diffuser-cherished.jpg" alt="Cherished reed diffuser" loading="lazy"><span class="badge">Bold</span></div><div class="bd"><span class="k">Reed diffuser · 5 oz</span><h3>Cherished</h3><p>Peach, cherry blossom, jasmine, hydrangea, powder and vanilla.</p><div class="ft"><span class="pr">$20</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="diffuser" data-id="morning" data-name="Morning Grace Reed Diffuser" data-price="20"><div class="im"><img src="img/diffuser-morning-grace.jpg" alt="Morning Grace reed diffuser" loading="lazy"><span class="badge">Moderate</span></div><div class="bd"><span class="k">Reed diffuser · 5 oz</span><h3>Morning Grace</h3><p>Orange, petitgrain, cotton blossom, coconut, wood and musk.</p><div class="ft"><span class="pr">$20</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="diffuser" data-id="still" data-name="Still Waters Reed Diffuser" data-price="20"><div class="im"><img src="img/diffuser-still-waters.jpg" alt="Still Waters reed diffuser" loading="lazy"><span class="badge">Soft</span></div><div class="bd"><span class="k">Reed diffuser · 5 oz</span><h3>Still Waters</h3><p>Mandarin, bergamot, thyme, ginger, jasmine and white tea.</p><div class="ft"><span class="pr">$20</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="saturday" data-name="Saturday Morning Air Refresher" data-price="9"><div class="im"><img src="img/spray-saturday-morning.jpg" alt="Saturday Morning air refresher spray" loading="lazy"><span class="badge">Odor neutralizing</span></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Saturday Morning</h3><p>Bright lemon, crisp linen, airy ozone and soft green florals.</p><div class="ft"><span class="pr">$9</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="soothing" data-name="Soothing Woods Air Refresher" data-price="9"><div class="im"><img src="img/spray-soothing-woods.jpg" alt="Soothing Woods air refresher spray" loading="lazy"></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Soothing Woods</h3><p>Desert sandalwood, teakwood, bergamot and soft lavender.</p><div class="ft"><span class="pr">$9</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="apricot" data-name="Apricot Grove Air Refresher" data-price="9"><div class="im"><img src="img/spray-apricot-grove.jpg" alt="Apricot Grove air refresher spray" loading="lazy"></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Apricot Grove</h3><p>Apricot, nectarine, pear and jasmine over vanilla and vetiver.</p><div class="ft"><span class="pr">$9</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="calla" data-name="Calla Lily Air Refresher" data-price="9"><div class="im"><img src="img/spray-calla-lily.jpg" alt="Calla Lily air refresher spray" loading="lazy"></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Calla Lily</h3><p>Hydrangea, lily and cherry blossom with ozone and lemon peel.</p><div class="ft"><span class="pr">$9</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="peppered" data-name="Peppered Citrus Air Refresher" data-price="9"><div class="im"><img src="img/spray-peppered-citrus.jpg" alt="Peppered Citrus air refresher spray" loading="lazy"></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Peppered Citrus</h3><p>Orange peel and apple with clove, cinnamon, tonka and vanilla.</p><div class="ft"><span class="pr">$9</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="kiwi" data-name="Kiwi &amp; Starfruit Air Refresher" data-price="9"><div class="im"><img src="img/spray-kiwi-starfruit.jpg" alt="Kiwi and Starfruit air refresher spray" loading="lazy"></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Kiwi &amp; Starfruit</h3><p>Mango, mandarin, kiwi and guava with sandalwood and amber.</p><div class="ft"><span class="pr">$9</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="cardamom" data-name="Cardamom &amp; Citrus Wave Air Refresher" data-price="10"><div class="im"><img src="img/spray-cardamom-citrus-wave.jpg" alt="Cardamom and Citrus Wave air refresher spray" loading="lazy"></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Cardamom &amp; Citrus Wave</h3><p>Citrus and cardamom with sea salt, musk, amber and palm.</p><div class="ft"><span class="pr">$10</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="tropical" data-name="Tropical Bloom Air Refresher" data-price="10"><div class="im"><img src="img/spray-tropical-bloom.jpg" alt="Tropical Bloom air refresher spray" loading="lazy"></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Tropical Bloom</h3><p>Sun-ripened fruits and creamy coconut with green notes and soft woods.</p><div class="ft"><span class="pr">$10</span><button class="add">Add to cart</button></div></div></article>
+      <article class="pc" data-t="spray" data-id="vanilla" data-name="Vanilla Orchid Air Refresher" data-price="9"><div class="im"><img src="img/spray-vanilla-orchid.jpg" alt="Vanilla Orchid air refresher spray" loading="lazy"><span class="badge out">Sold out</span></div><div class="bd"><span class="k">Room spray · 3.5 oz</span><h3>Vanilla Orchid</h3><p>Jasmine and heliotrope over vanilla, sandalwood and musk.</p><div class="ft"><span class="pr">$9</span><button class="add" disabled>Sold out</button></div></div></article>
+    </div>
+
+    <div class="gift" id="gift">
+      <img src="img/gift-card.jpg" alt="WNM Essentials gift card" loading="lazy">
+      <div>
+        <span class="eyebrow">Gift cards</span>
+        <h3>Give an experience, not just a gift</h3>
+        <p>Good for Candle Lab seats, the Fragrance Bar, candles, sprays and diffusers, in store or online. Delivered instantly by email.</p>
+        <div class="amts" id="amts"><button>$25</button><button class="on">$50</button><button>$100</button><button>$150</button><button>$200</button></div>
+        <button class="btn btn-dark" id="gift-add">Add $50 gift card</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="reviews">
+  <div class="wrap">
+    <div class="sec-h"><span class="eyebrow">What guests say</span><h2>“A good vibe as soon as you walk in”</h2></div>
+    <div class="revs">
+      <div class="rev feat"><span class="s">★★★★★</span><q>This was an amazing experience. The place was nice, warm and inviting. The owners were so friendly and knowledgeable and provided us with so much support while we were making our candles.</q><div class="who"><b>Raeven</b>Columbia, SC · Candle Lab</div></div>
+      <div class="rev"><span class="s">★★★★★</span><q>Ms Shyla and Mr Jamison was nice. They carefully explained every detail to full understanding. The atmosphere is very relaxing and cozy.</q><div class="who"><b>Latoya</b>Columbia, SC</div></div>
+      <div class="rev"><span class="s">★★★★★</span><q>Everyone was nice and it’s a good vibe as soon as you walk in. Owners were helpful when trying to book the party. Highly recommend.</q><div class="who"><b>Colonda</b>Columbia, SC · Candle party</div></div>
+      <div class="rev"><span class="s">★★★★★</span><q>The class itself was very informative and fun… the thought that goes into catering to the customers needs are top tier. I will be back as many times as I can.</q><div class="who"><b>Katelyn</b>Columbia, SC</div></div>
+      <div class="rev"><span class="s">★★★★★</span><q>My first time making a candle, very thorough class! I can’t wait to come back with all my family and friends!</q><div class="who"><b>Effie Patricia</b>Los Angeles, CA</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 0 92px">
+  <div class="wrap">
+    <div class="comm">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+      <div><h3>Creating with purpose</h3><p>WNM Essentials proudly partners with the Forward Progression Mentor/Apprenticeship Program (FPMAP) to support youth through mentorship, workforce training and hands-on creative experiences.</p></div>
+      <a class="btn btn-ghost" href="https://www.forwardprogressionmap.com/" target="_blank" rel="noopener">Learn more &amp; donate</a>
+    </div>
+  </div>
+</section>
+
+<section class="blk visit" id="visit">
+  <div class="wrap">
+    <div class="visit-grid">
+      <div>
+        <span class="eyebrow">Visit the studio</span>
+        <h2>Come relax &amp; create</h2>
+        <div class="hours">
+          <h3>Studio hours <span class="status" id="status2"><span class="dot"></span><span style="font-family:var(--sans);font-size:14px" id="status2-txt"></span></span></h3>
+          <table id="hours"></table>
+        </div>
+        <div class="vrow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>1055 Sparkleberry Lane Extension, Suite M</b><a href="https://www.google.com/maps/search/?api=1&amp;query=1055+Sparkleberry+Lane+Extension+Suite+M+Columbia+SC+29223" target="_blank" rel="noopener">Columbia, SC 29223 · Get directions</a></div></div>
+        <div class="vrow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><b>Call or text</b><a href="tel:+18034510569">803-451-0569</a></div></div>
+        <div class="vrow"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><div><b>Instagram</b><a href="https://www.instagram.com/wnmessentialsllc/" target="_blank" rel="noopener">@wnmessentialsllc</a></div></div>
+      </div>
+      <form class="cf" id="cf" novalidate>
+        <div id="cf-fields">
+          <h3>Questions or special requests?</h3>
+          <div class="f2"><div class="fld"><label for="c-n">Name</label><input id="c-n" autocomplete="name"></div><div class="fld"><label for="c-e">Email</label><input id="c-e" type="email" autocomplete="email"></div></div>
+          <div class="fld"><label for="c-t">I’m asking about</label><select id="c-t"><option>A private party</option><option>Open Candle Lab</option><option>Fragrance Bar</option><option>Reordering my scent</option><option>An online order</option></select></div>
+          <div class="fld"><label for="c-m">Message</label><textarea id="c-m" rows="4" placeholder="Date, group size, occasion…"></textarea></div>
+          <button class="btn btn-dark" style="width:100%" type="submit">Send message</button>
+        </div>
+        <div class="sent" id="cf-sent"><h3>Thank you!</h3><p>Our team will get back to you soon.</p><p style="font-size:13px;color:var(--muted)">(Mockup: this form doesn’t send yet.)</p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="img/logo-white.png" alt="WNM Essentials" style="height:56px;width:auto;margin-bottom:12px" loading="lazy"><p style="margin:0">Candle Lab, Fragrance Bar and handcrafted home fragrance in Columbia, SC.</p></div>
+      <div><h4>Experiences</h4><a href="#book" data-exp="open">Open Candle Lab</a><a href="#book" data-exp="bar">Fragrance Bar</a><a href="#parties">Private parties</a></div>
+      <div><h4>Shop</h4><a href="#shop" data-filter="candle">Candles</a><a href="#shop" data-filter="diffuser">Reed diffusers</a><a href="#shop" data-filter="spray">Room sprays</a><a href="#gift">Gift cards</a></div>
+      <div><h4>Visit</h4><span>1055 Sparkleberry Ln Ext, Suite M<br>Columbia, SC 29223</span><a href="tel:+18034510569">803-451-0569</a><span>Wed–Sat 12–7 PM</span></div>
+    </div>
+    <div class="copy"><span>© <span id="yr">2026</span> WNM Essentials, LLC</span><span>Relax. Create. Enjoy.</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" aria-label="Your cart">
+  <header><h3>Your cart</h3><button id="cart-close" aria-label="Close cart">×</button></header>
+  <div class="lines" id="lines"><p class="empty">Your cart is empty.</p></div>
+  <footer><div class="tot"><span>Subtotal</span><b id="sub">$0.00</b></div><button class="btn btn-amber" id="checkout">Checkout</button><small>Mockup: checkout would use their existing Shopify store.</small></footer>
+</aside>
+<div class="toast" id="toast"></div>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a class</a>
+  <a href="tel:+18034510569"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=1055+Sparkleberry+Lane+Extension+Suite+M+Columbia+SC+29223" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Directions</a>
+</nav>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  $('#yr').textContent=new Date().getFullYear();
+
+  // ---- Hours / open now (Columbia, SC time) ----
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var OPEN={3:1,4:1,5:1,6:1}; // Wed-Sat, 12-7 PM
+  function nowET(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),h:(+o.hour%24)+(+o.minute)/60}}
+  var n=nowET(),isOpen=OPEN[n.d]&&n.h>=12&&n.h<19,txt;
+  if(isOpen) txt='Open now · until 7 PM';
+  else{var k=n.d,first=true;for(var i=0;i<8;i++){var d=(n.d+i)%7;if(OPEN[d]&&(i>0||n.h<12)){k=d;break}}txt='Closed · opens '+(k===n.d?'today':(k===(n.d+1)%7?'tomorrow':DAYS[k]))+' at 12 PM'}
+  [['#status','#status-txt'],['#status2','#status2-txt']].forEach(function(a){$(a[0]).classList.toggle('open',!!isOpen);$(a[1]).textContent=txt});
+  var rows='';[3,4,5,6,0,1,2].forEach(function(d){rows+='<tr class="'+(d===n.d?'today ':'')+(OPEN[d]?'':'closed')+'"><td>'+DAYS[d]+(d===n.d?' (today)':'')+'</td><td>'+(OPEN[d]?'12:00 – 7:00 PM':'Closed')+'</td></tr>'});
+  $('#hours').innerHTML=rows;
+
+  // ---- Planner ----
+  var EXP={
+    open:{name:'Open Candle Lab',url:'https://wnmessentials.rezgo.com/details/354261/candle-lab',kids:true,max:12},
+    bar:{name:'Fragrance Bar',url:'https://wnmessentials.rezgo.com/details/424720/fragrance-bar-experience',kids:false,max:4},
+    private:{name:'Private Candle Lab',url:'https://wnmessentials.rezgo.com/details/354291/candle-lab-private-party',kids:false,max:30}
+  };
+  var st={exp:'open',a:2,k:0,time:null};
+  var dateEl=$('#date');
+  function ymd(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0')}
+  function parse(v){var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  function nextDay(ok){var t=new Date();for(var i=0;i<14;i++){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(ok(d.getDay()))return d}return t}
+  var today=new Date();dateEl.min=ymd(today);dateEl.max=ymd(new Date(today.getFullYear(),today.getMonth()+3,today.getDate()));
+  function classDay(d){return d>=4&&d<=6}
+  dateEl.value=ymd(nextDay(classDay));
+  function times(){
+    var d=parse(dateEl.value).getDay();
+    if(st.exp==='open') return classDay(d)?{t:['12:00 PM','3:00 PM','7:00 PM']}:{t:[],msg:'Open Candle Labs run Thursday–Saturday. Try a Thursday, Friday or Saturday.'};
+    if(st.exp==='bar') return OPEN[d]?{t:['Between 12 & 7 PM'],msg:'Pick your exact slot on the booking calendar.'}:{t:[],msg:'The Fragrance Bar is open during studio hours, Wednesday–Saturday.'};
+    return classDay(d)?{t:['12:00 PM','3:00 PM','7:00 PM']}:{t:['Request a time'],msg:'Sunday–Wednesday sessions are scheduled with you. Call or message us to set the time.'};
+  }
+  function money(x){return '$'+x.toLocaleString('en-US')}
+  function render(){
+    var e=EXP[st.exp];
+    $$('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.exp===st.exp)});
+    $('#kids-row').style.display=e.kids?'':'none';
+    if(!e.kids) st.k=0;
+    if(st.a+st.k>e.max){st.a=Math.max(1,e.max-st.k)}
+    $('#ad-lbl').textContent=e.kids?'Guests (13+)':'Guests';
+    $('#ad').textContent=st.a;$('#kd').textContent=st.k;
+    $$('.stepper button').forEach(function(b){var g=b.dataset.g,dlt=+b.dataset.d,v=g==='a'?st.a:st.k,min=g==='a'?1:0;b.disabled=(dlt<0&&v<=min)||(dlt>0&&st.a+st.k>=e.max)});
+    var T=times(),tw=$('#times');tw.innerHTML='';
+    if(T.t.indexOf(st.time)<0) st.time=T.t[0]||null;
+    T.t.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.className=t===st.time?'on':'';b.onclick=function(){st.time=t;render()};tw.appendChild(b)});
+    var note=$('#note');note.textContent=T.msg||'';note.className='note'+(T.t.length?'':' warn');
+    if(st.exp==='bar'&&st.a>=4) {note.textContent='Fragrance Bar slots hold 4 guests. For a bigger group, ask about a private session.';note.className='note'}
+    var d=parse(dateEl.value),rate,total,guests=st.a+st.k;
+    if(st.exp==='open'){total=st.a*45+st.k*30;rate=st.k?('$45 × '+st.a+' + $30 × '+st.k):('$45 × '+st.a)}
+    else if(st.exp==='bar'){total=st.a*45;rate='$45 × '+st.a}
+    else{var r=st.a>=6?75:85;total=st.a*r;rate='$'+r+' × '+st.a+(st.a>=6?' (group rate)':'')}
+    $('#s-name').textContent=e.name;
+    $('#s-day').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    $('#s-time').textContent=T.t.length?st.time:'Pick another day';
+    $('#s-guests').textContent=guests+(guests===1?' guest':' guests')+(st.k?' ('+st.k+' ages 10–12)':'');
+    $('#s-rate').textContent=rate;
+    $('#s-total').textContent=money(total);
+    var bk=$('#s-book');bk.href=e.url;bk.style.opacity=T.t.length?1:.5;bk.style.pointerEvents=T.t.length?'auto':'none';
+  }
+  function fixDay(){var d=parse(dateEl.value).getDay();if(st.exp==='open'&&!classDay(d))dateEl.value=ymd(nextDay(classDay));if(st.exp==='bar'&&!OPEN[d])dateEl.value=ymd(nextDay(function(x){return OPEN[x]}))}
+  $$('#seg button').forEach(function(b){b.onclick=function(){st.exp=b.dataset.exp;fixDay();render()}});
+  $$('.stepper button').forEach(function(b){b.onclick=function(){if(b.dataset.g==='a')st.a+=+b.dataset.d;else st.k+=+b.dataset.d;render()}});
+  dateEl.addEventListener('change',render);
+  $$('[data-exp]').forEach(function(a){if(a.tagName==='A')a.addEventListener('click',function(){st.exp=a.dataset.exp;if(st.exp==='private'&&st.a<6)st.a=8;fixDay();render()})});
+  render();
+
+  // ---- Shop filters ----
+  var fb=$$('#filters button'),cards=$$('.pc');
+  fb.forEach(function(b){var f=b.dataset.f;b.querySelector('i').textContent=f==='all'?cards.length:cards.filter(function(c){return c.dataset.t===f}).length});
+  function setF(f){fb.forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});cards.forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.t!==f)})}
+  fb.forEach(function(b){b.onclick=function(){setF(b.dataset.f)}});
+  $$('[data-filter]').forEach(function(a){a.addEventListener('click',function(){setF(a.dataset.filter)})});
+
+  // ---- Cart (demo) ----
+  var cart={};
+  function m2(x){return '$'+x.toFixed(2)}
+  function draw(){
+    var L=$('#lines'),ids=Object.keys(cart),c=0,s=0;L.innerHTML=ids.length?'':'<p class="empty">Your cart is empty.</p>';
+    ids.forEach(function(id){var it=cart[id];c+=it.q;s+=it.q*it.p;var d=document.createElement('div');d.className='line';
+      d.innerHTML='<div><b></b><span>'+m2(it.p)+' each</span></div><div class="qty"><button data-d="-1" aria-label="One less">−</button><span>'+it.q+'</span><button data-d="1" aria-label="One more">+</button></div>';
+      d.querySelector('b').textContent=it.n;d.querySelectorAll('button').forEach(function(x){x.onclick=function(){it.q+=+x.dataset.d;if(it.q<=0)delete cart[id];draw()}});L.appendChild(d)});
+    $('#count').textContent=c;$('#sub').textContent=m2(s);
+  }
+  var tt;function toast(m){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},1800)}
+  function add(id,name,price,btn){cart[id]=cart[id]||{n:name,p:price,q:0};cart[id].q++;draw();toast('Added: '+name);
+    if(btn){var o=btn.textContent;btn.classList.add('done');btn.textContent='Added ✓';setTimeout(function(){btn.classList.remove('done');btn.textContent=o},1300)}}
+  cards.forEach(function(c){var b=c.querySelector('.add');if(!b.disabled)b.onclick=function(){add(c.dataset.id,c.dataset.name.replace(/&amp;/g,'&'),+c.dataset.price,b)}});
+  $$('.ro .add').forEach(function(b){b.onclick=function(){add(b.dataset.id,b.dataset.name,+b.dataset.price,b)}});
+  var amt=50;$$('#amts button').forEach(function(b){b.onclick=function(){$$('#amts button').forEach(function(x){x.classList.toggle('on',x===b)});amt=+b.textContent.slice(1);$('#gift-add').textContent='Add $'+amt+' gift card'}});
+  $('#gift-add').onclick=function(){add('gift'+amt,'Gift card · $'+amt,amt)};
+  function open(){document.body.classList.add('open')}function close(){document.body.classList.remove('open')}
+  $('#cart-open').onclick=open;$('#cart-close').onclick=close;$('#scrim').onclick=close;
+  $('#checkout').onclick=function(){toast('Mockup: this would open their Shopify checkout')};
+
+  // ---- Contact (demo) ----
+  $('#cf').addEventListener('submit',function(e){e.preventDefault();var em=$('#c-e');if(!/\S+@\S+\.\S+/.test(em.value)){em.style.borderColor='#C0392B';em.focus();return}$('#cf-fields').style.display='none';$('#cf-sent').style.display='block'});
+})();
+</script>
+</body>
+</html>
